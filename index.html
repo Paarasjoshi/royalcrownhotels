@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Luxury hotel offering premium accommodations, world-class amenities, and exceptional service. Book your perfect getaway today.">
+    <meta name="keywords" content="luxury hotel, premium accommodation, hotel booking, resort, hospitality">
+    <title>The Royal Crown Hotel - Luxury Accommodation & Premium Service</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-icon">👑</span>
+                    <span class="logo-text">Royal Crown</span>
+                </a>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="rooms.html" class="nav-link">Rooms & Suites</a></li>
+                <li><a href="amenities.html" class="nav-link">Amenities</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="helpdesk.html" class="nav-link">Helpdesk</a></li>
+                <li><a href="booking.html" class="btn btn-primary nav-cta">Book Now</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle mobile menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title" data-aos="fade-up">Experience Luxury Redefined</h1>
+            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="100">Where elegance meets comfort in the heart of paradise</p>
+            <a href="#booking-form" class="btn btn-primary btn-large" data-aos="fade-up" data-aos-delay="200">Explore Our Suites</a>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section class="booking-form-section" id="booking-form">
+        <div class="container">
+            <form class="booking-form" id="quickBookingForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="checkin">Check In</label>
+                        <input type="date" id="checkin" name="checkin" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkout">Check Out</label>
+                        <input type="date" id="checkout" name="checkout" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">Guests</label>
+                        <select id="guests" name="guests" required>
+                            <option value="">Select</option>
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5+">5+ Guests</option>
+                        </select>
+                    </div>
+                    <div class="form-group form-group-button">
+                        <label class="invisible-label">Submit</label>
+                        <button type="submit" class="btn btn-secondary btn-full">Check Availability</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image" data-aos="fade-right">
+                    <div class="image-placeholder about-img"></div>
+                </div>
+                <div class="about-content" data-aos="fade-left">
+                    <span class="section-label">About Us</span>
+                    <h2 class="section-title">Welcome to The Royal Crown</h2>
+                    <p class="about-text">
+                        Nestled in the heart of elegance, The Royal Crown Hotel stands as a beacon of luxury and sophistication. 
+                        For over three decades, we have been crafting unforgettable experiences for discerning travelers who seek 
+                        the perfect blend of timeless elegance and modern comfort.
+                    </p>
+                    <p class="about-text">
+                        Our meticulously designed suites, world-class amenities, and personalized service ensure that every moment 
+                        of your stay is nothing short of extraordinary. From the moment you step through our doors, you become part 
+                        of a legacy built on excellence, refinement, and genuine hospitality.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">150+</span>
+                            <span class="stat-label">Luxury Suites</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">30+</span>
+                            <span class="stat-label">Years Excellence</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">50K+</span>
+                            <span class="stat-label">Happy Guests</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Rooms Section -->
+    <section class="featured-rooms" id="rooms">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Accommodations</span>
+                <h2 class="section-title">Featured Rooms & Suites</h2>
+                <p class="section-description">Discover our carefully curated selection of premium accommodations</p>
+            </div>
+            <div class="rooms-grid">
+                <div class="room-card" data-aos="fade-up">
+                    <div class="room-image deluxe-room"></div>
+                    <div class="room-badge">Popular</div>
+                    <div class="room-content">
+                        <h3 class="room-title">Deluxe Suite</h3>
+                        <p class="room-description">Elegant suite with king bed, marble bathroom, and city views</p>
+                        <ul class="room-features">
+                            <li>🛏️ King Bed</li>
+                            <li>👥 2 Guests</li>
+                            <li>📏 45 m²</li>
+                        </ul>
+                        <div class="room-footer">
+                            <div class="room-price">
+                                <span class="price-amount">$299</span>
+                                <span class="price-period">/night</span>
+                            </div>
+                            <a href="rooms.html#deluxe" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="room-image executive-suite"></div>
+                    <div class="room-badge">Best Value</div>
+                    <div class="room-content">
+                        <h3 class="room-title">Executive Suite</h3>
+                        <p class="room-description">Spacious suite with separate living area and premium amenities</p>
+                        <ul class="room-features">
+                            <li>🛏️ King Bed</li>
+                            <li>👥 3 Guests</li>
+                            <li>📏 65 m²</li>
+                        </ul>
+                        <div class="room-footer">
+                            <div class="room-price">
+                                <span class="price-amount">$449</span>
+                                <span class="price-period">/night</span>
+                            </div>
+                            <a href="rooms.html#executive" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="room-image presidential-suite"></div>
+                    <div class="room-badge luxury">Luxury</div>
+                    <div class="room-content">
+                        <h3 class="room-title">Presidential Suite</h3>
+                        <p class="room-description">Ultimate luxury with panoramic views and personal butler service</p>
+                        <ul class="room-features">
+                            <li>🛏️ King + Twin</li>
+                            <li>👥 4 Guests</li>
+                            <li>📏 120 m²</li>
+                        </ul>
+                        <div class="room-footer">
+                            <div class="room-price">
+                                <span class="price-amount">$899</span>
+                                <span class="price-period">/night</span>
+                            </div>
+                            <a href="rooms.html#presidential" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="section-cta">
+                <a href="rooms.html" class="btn btn-secondary">View All Rooms</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section class="amenities-overview" id="amenities-overview">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Facilities</span>
+                <h2 class="section-title">World-Class Amenities</h2>
+                <p class="section-description">Everything you need for an unforgettable stay</p>
+            </div>
+            <div class="amenities-grid">
+                <div class="amenity-card" data-aos="zoom-in">
+                    <div class="amenity-icon">🏊</div>
+                    <h3 class="amenity-title">Infinity Pool</h3>
+                    <p class="amenity-description">Rooftop infinity pool with breathtaking panoramic views</p>
+                </div>
+                <div class="amenity-card" data-aos="zoom-in" data-aos-delay="50">
+                    <div class="amenity-icon">🍽️</div>
+                    <h3 class="amenity-title">Fine Dining</h3>
+                    <p class="amenity-description">Michelin-starred restaurant serving exquisite cuisine</p>
+                </div>
+                <div class="amenity-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="amenity-icon">💆</div>
+                    <h3 class="amenity-title">Luxury Spa</h3>
+                    <p class="amenity-description">Full-service spa with rejuvenating treatments</p>
+                </div>
+                <div class="amenity-card" data-aos="zoom-in" data-aos-delay="150">
+                    <div class="amenity-icon">🏋️</div>
+                    <h3 class="amenity-title">Fitness Center</h3>
+                    <p class="amenity-description">State-of-the-art gym with personal trainers</p>
+                </div>
+                <div class="amenity-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="amenity-icon">🎯</div>
+                    <h3 class="amenity-title">Business Center</h3>
+                    <p class="amenity-description">Modern meeting rooms and event spaces</p>
+                </div>
+                <div class="amenity-card" data-aos="zoom-in" data-aos-delay="250">
+                    <div class="amenity-icon">🅿️</div>
+                    <h3 class="amenity-title">Valet Parking</h3>
+                    <p class="amenity-description">Complimentary secure parking with 24/7 valet service</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section" id="reviews">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Testimonials</span>
+                <h2 class="section-title">What Our Guests Say</h2>
+                <p class="section-description">Real experiences from our valued guests</p>
+            </div>
+            <div class="reviews-slider" id="reviewsSlider">
+                <button class="slider-btn prev" id="prevReview" aria-label="Previous review">‹</button>
+                <button class="slider-btn next" id="nextReview" aria-label="Next review">›</button>
+                <div class="reviews-track" id="reviewsTrack">
+                    <div class="review-card active">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">
+                            "An absolutely magnificent experience! The Royal Crown exceeded all expectations. 
+                            From the moment we arrived, the staff made us feel like royalty. The suite was 
+                            impeccably designed, and the attention to detail was remarkable."
+                        </p>
+                        <div class="review-author">
+                            <div class="author-avatar">JD</div>
+                            <div class="author-info">
+                                <h4 class="author-name">Jessica Davis</h4>
+                                <p class="author-location">New York, USA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">
+                            "Perfect for our anniversary celebration! The Presidential Suite was breathtaking, 
+                            and the personalized service made our stay truly special. The rooftop pool at sunset 
+                            is an experience we'll never forget."
+                        </p>
+                        <div class="review-author">
+                            <div class="author-avatar">MC</div>
+                            <div class="author-info">
+                                <h4 class="author-name">Michael Chen</h4>
+                                <p class="author-location">Singapore</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">
+                            "Luxury at its finest! Every aspect of our stay was flawless. The spa treatments 
+                            were divine, the restaurant was exceptional, and our room was a sanctuary of comfort. 
+                            We can't wait to return!"
+                        </p>
+                        <div class="review-author">
+                            <div class="author-avatar">SB</div>
+                            <div class="author-info">
+                                <h4 class="author-name">Sophie Bennett</h4>
+                                <p class="author-location">London, UK</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">
+                            "Outstanding in every way! The Royal Crown sets the standard for luxury hospitality. 
+                            The views, the service, the amenities - everything was world-class. Highly recommended 
+                            for anyone seeking an unforgettable experience."
+                        </p>
+                        <div class="review-author">
+                            <div class="author-avatar">RK</div>
+                            <div class="author-info">
+                                <h4 class="author-name">Rajesh Kumar</h4>
+                                <p class="author-location">Mumbai, India</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-dots" id="reviewsDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Preview Section -->
+    <section class="gallery-preview" id="gallery-preview">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Explore</span>
+                <h2 class="section-title">Gallery</h2>
+                <p class="section-description">A glimpse into luxury living</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item large" data-aos="fade-up">
+                    <div class="gallery-image hotel-exterior"></div>
+                    <div class="gallery-overlay">
+                        <span class="gallery-label">Exterior</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="50">
+                    <div class="gallery-image hotel-lobby"></div>
+                    <div class="gallery-overlay">
+                        <span class="gallery-label">Lobby</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="gallery-image hotel-pool"></div>
+                    <div class="gallery-overlay">
+                        <span class="gallery-label">Pool</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="150">
+                    <div class="gallery-image hotel-dining"></div>
+                    <div class="gallery-overlay">
+                        <span class="gallery-label">Dining</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="gallery-image hotel-spa"></div>
+                    <div class="gallery-overlay">
+                        <span class="gallery-label">Spa</span>
+                    </div>
+                </div>
+            </div>
+            <div class="section-cta">
+                <a href="gallery.html" class="btn btn-outline">View Full Gallery</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location-section" id="location">
+        <div class="container">
+            <div class="location-grid">
+                <div class="location-info" data-aos="fade-right">
+                    <span class="section-label">Location</span>
+                    <h2 class="section-title">Find Us</h2>
+                    <p class="location-text">
+                        Perfectly positioned in the heart of the city, The Royal Crown Hotel offers easy access 
+                        to premier shopping, dining, and entertainment destinations.
+                    </p>
+                    <div class="location-details">
+                        <div class="location-detail">
+                            <span class="detail-icon">📍</span>
+                            <div>
+                                <h4>Address</h4>
+                                <p>123 Royal Avenue, Luxury District<br>Metropolitan City, MC 10001</p>
+                            </div>
+                        </div>
+                        <div class="location-detail">
+                            <span class="detail-icon">✈️</span>
+                            <div>
+                                <h4>Airport Transfer</h4>
+                                <p>15 minutes from International Airport<br>Complimentary shuttle service available</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="location-map" data-aos="fade-left">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.2412648718453!2d-73.98784368459395!3d40.74844097932847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Hotel Location Map">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <span class="logo-icon">👑</span>
+                        <span class="logo-text">Royal Crown</span>
+                    </div>
+                    <p class="footer-description">
+                        Experience unparalleled luxury and sophistication at The Royal Crown Hotel. 
+                        Where every stay becomes a cherished memory.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="LinkedIn">💼</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="rooms.html">Rooms & Suites</a></li>
+                        <li><a href="amenities.html">Amenities</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="booking.html">Book Now</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 class="footer-title">Policies</h3>
+                    <ul class="footer-links">
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms & Conditions</a></li>
+                        <li><a href="#cancellation">Cancellation Policy</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#careers">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 class="footer-title">Contact Info</h3>
+                    <ul class="footer-contact">
+                        <li>
+                            <span class="contact-icon">📞</span>
+                            <a href="tel:+1234567890">+1 (234) 567-890</a>
+                        </li>
+                        <li>
+                            <span class="contact-icon">✉️</span>
+                            <a href="mailto:info@royalcrown.com">info@royalcrown.com</a>
+                        </li>
+                        <li>
+                            <span class="contact-icon">📍</span>
+                            <span>123 Royal Avenue<br>Metropolitan City</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 The Royal Crown Hotel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script src="main.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>
+

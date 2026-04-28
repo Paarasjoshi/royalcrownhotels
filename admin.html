@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin view for Royal Crown Hotel bookings and contact messages.">
+    <title>Admin Dashboard - The Royal Crown Hotel</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+    <nav class="navbar solid" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-icon">👑</span>
+                    <span class="logo-text">Royal Crown</span>
+                </a>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="booking.html" class="nav-link">Booking</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="helpdesk.html" class="nav-link">Helpdesk</a></li>
+                <li><a href="admin.html" class="btn btn-primary nav-cta active">Admin</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle mobile menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="page-header-overlay"></div>
+        <div class="container">
+            <h1 class="page-title">Admin Dashboard</h1>
+            <p class="page-subtitle">View saved bookings and contact messages</p>
+        </div>
+    </section>
+
+    <section class="admin-section">
+        <div class="container">
+            <div class="admin-toolbar">
+                <div class="admin-note">
+                    <strong>Database view:</strong> This page reads live data from the local SQLite database used by the site.
+                </div>
+                <button class="btn btn-outline" id="refreshAdminData" type="button">Refresh Data</button>
+            </div>
+
+            <div class="admin-status" id="adminStatus">Loading data...</div>
+
+            <div class="admin-grid">
+                <section class="admin-panel">
+                    <div class="admin-panel-header">
+                        <h2>Bookings</h2>
+                        <span class="admin-count" id="bookingCount">0</span>
+                    </div>
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Reference</th>
+                                    <th>Guest</th>
+                                    <th>Stay</th>
+                                    <th>Room</th>
+                                    <th>Total</th>
+                                    <th>Created</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookingsTableBody">
+                                <tr><td colspan="6">Loading bookings...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="admin-panel">
+                    <div class="admin-panel-header">
+                        <h2>Contact Messages</h2>
+                        <span class="admin-count" id="messageCount">0</span>
+                    </div>
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Subject</th>
+                                    <th>Message</th>
+                                    <th>Created</th>
+                                </tr>
+                            </thead>
+                            <tbody id="messagesTableBody">
+                                <tr><td colspan="5">Loading messages...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 The Royal Crown Hotel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script src="main.js"></script>
+    <script>
+        const adminStatus = document.getElementById('adminStatus');
+        const bookingCount = document.getElementById('bookingCount');
+        const messageCount = document.getElementById('messageCount');
+        const bookingsTableBody = document.getElementById('bookingsTableBody');
+        const messagesTableBody = document.getElementById('messagesTableBody');
+        const refreshButton = document.getElementById('refreshAdminData');
+
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatDate(value) {
+            if (!value) return '-';
+            return new Date(value).toLocaleString();
+        }
+
+        function renderBookings(bookings) {
+            bookingCount.textContent = String(bookings.length);
+            if (bookings.length === 0) {
+                bookingsTableBody.innerHTML = '<tr><td colspan="6">No bookings saved yet.</td></tr>';
+                return;
+            }
+
+            bookingsTableBody.innerHTML = bookings.map((booking) => `
+                <tr>
+                    <td>${escapeHtml(booking.reference)}</td>
+                    <td>
+                        <strong>${escapeHtml(booking.first_name)} ${escapeHtml(booking.last_name)}</strong><br>
+                        <span class="admin-muted">${escapeHtml(booking.email)}</span>
+                    </td>
+                    <td>${escapeHtml(booking.checkin)} to ${escapeHtml(booking.checkout)}</td>
+                    <td>${escapeHtml(booking.room_name)}</td>
+                    <td>$${escapeHtml(booking.total)}</td>
+                    <td>${escapeHtml(formatDate(booking.created_at))}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderMessages(messages) {
+            messageCount.textContent = String(messages.length);
+            if (messages.length === 0) {
+                messagesTableBody.innerHTML = '<tr><td colspan="5">No contact messages saved yet.</td></tr>';
+                return;
+            }
+
+            messagesTableBody.innerHTML = messages.map((message) => `
+                <tr>
+                    <td>${escapeHtml(message.name)}</td>
+                    <td>${escapeHtml(message.email)}</td>
+                    <td>${escapeHtml(message.subject)}</td>
+                    <td>${escapeHtml(message.message)}</td>
+                    <td>${escapeHtml(formatDate(message.created_at))}</td>
+                </tr>
+            `).join('');
+        }
+
+        async function loadAdminData() {
+            adminStatus.textContent = 'Loading data...';
+            refreshButton.disabled = true;
+
+            try {
+                const [bookingsResponse, messagesResponse] = await Promise.all([
+                    fetch('/api/admin/bookings'),
+                    fetch('/api/admin/contact-messages')
+                ]);
+
+                if (!bookingsResponse.ok || !messagesResponse.ok) {
+                    throw new Error('Unable to load admin data.');
+                }
+
+                const bookingsData = await bookingsResponse.json();
+                const messagesData = await messagesResponse.json();
+
+                renderBookings(bookingsData.bookings || []);
+                renderMessages(messagesData.messages || []);
+                adminStatus.textContent = 'Data loaded from the local database.';
+            } catch (error) {
+                adminStatus.textContent = error.message || 'Unable to load admin data.';
+            } finally {
+                refreshButton.disabled = false;
+            }
+        }
+
+        refreshButton.addEventListener('click', loadAdminData);
+        loadAdminData();
+    </script>
+</body>
+</html>

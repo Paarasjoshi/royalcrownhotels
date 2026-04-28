@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Get instant help and support from Royal Crown Hotel's AI-powered helpdesk chatbot.">
+    <meta name="keywords" content="helpdesk, support, chat, assistance, hotel help">
+    <title>Helpdesk - Royal Crown Hotel</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="chatbot.css">
+    <style>
+        .helpdesk-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .helpdesk-hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 60px 20px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .helpdesk-hero h1 {
+            margin: 0 0 20px 0;
+            font-size: 2.5em;
+        }
+
+        .helpdesk-hero p {
+            margin: 0;
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .helpdesk-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .helpdesk-left h2 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .faq-category {
+            margin-bottom: 30px;
+        }
+
+        .faq-category h3 {
+            color: var(--primary-color);
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+
+        .faq-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: var(--bg-light);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            background: #f0f0f0;
+            transform: translateX(5px);
+        }
+
+        .faq-item-question {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .faq-item-answer {
+            color: var(--text-light);
+            display: none;
+            margin-top: 10px;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-item-answer {
+            display: block;
+        }
+
+        .faq-item .toggle-icon {
+            float: right;
+            color: var(--primary-color);
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .helpdesk-right {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .chat-preview {
+            margin-bottom: 20px;
+        }
+
+        .chat-preview h3 {
+            margin: 0 0 15px 0;
+            color: var(--text-dark);
+        }
+
+        .chat-preview-messages {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .chat-preview-message {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+
+        .chat-preview-user {
+            background: var(--primary-color);
+            color: white;
+            margin-left: auto;
+            width: fit-content;
+            max-width: 80%;
+        }
+
+        .chat-preview-bot {
+            background: white;
+            border: 1px solid var(--border-color);
+            width: fit-content;
+            max-width: 80%;
+        }
+
+        .support-buttons {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .support-button {
+            padding: 12px;
+            text-align: center;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .support-button.primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .support-button.primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .support-button.secondary {
+            background: var(--bg-light);
+            color: var(--text-dark);
+            border: 1px solid var(--border-color);
+        }
+
+        .support-button.secondary:hover {
+            background: white;
+            border-color: var(--primary-color);
+        }
+
+        .contact-info {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .contact-info h4 {
+            margin: 0 0 10px 0;
+            color: var(--text-dark);
+            font-size: 0.95em;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-link:hover {
+            color: var(--primary-dark);
+        }
+
+        @media (max-width: 768px) {
+            .helpdesk-content {
+                grid-template-columns: 1fr;
+            }
+
+            .helpdesk-right {
+                position: static;
+            }
+
+            .helpdesk-hero h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-icon">👑</span>
+                    <span class="logo-text">Royal Crown</span>
+                </a>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="rooms.html" class="nav-link">Rooms & Suites</a></li>
+                <li><a href="amenities.html" class="nav-link">Amenities</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="helpdesk.html" class="nav-link active">Helpdesk</a></li>
+                <li><a href="booking.html" class="btn btn-primary nav-cta">Book Now</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle mobile menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Helpdesk Hero -->
+    <section class="helpdesk-hero">
+        <h1>🤝 How Can We Help?</h1>
+        <p>Chat with our AI-powered concierge available 24/7</p>
+    </section>
+
+    <!-- Helpdesk Content -->
+    <div class="helpdesk-container">
+        <div class="helpdesk-content">
+            <!-- Left Column - FAQs -->
+            <div class="helpdesk-left">
+                <h2>Frequently Asked Questions</h2>
+
+                <!-- Accommodation Category -->
+                <div class="faq-category">
+                    <h3>🏨 Accommodation & Check-in</h3>
+
+                    <div class="faq-item" onclick="toggleFAQ(this)">
+                        <span class="toggle-icon">▼</span>
+                        <div class="faq-item-question">What are the check-in and check-out times?</div>
+                        <div class="faq-item-answer">Check-in is at 3:00 PM and check-out is at 11:00 AM. Early check-in and late check-out may be available based on room availability. Contact our front desk for requests.</div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFAQ(this)">
+                        <span class="toggle-icon">▼</span>
+                        <div class="faq-item-question">Do you have rooms for every budget?</div>
+                        <div class="faq-item-answer">Yes! We offer various room types from standard rooms to deluxe suites. Visit our Rooms & Suites page for pricing and availability. Our concierge team can help you find the perfect option.</div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFAQ(this)">
+                        <span class="toggle-icon">▼</span>
+                        <div class="faq-item-question">Are pets allowed?</div>
+                        <div class="faq-item-answer">We're pet-friendly! Pets stay at no additional charge. Please inform us during booking or at check-in. We provide pet beds, bowls, and access to a dedicated relief area.</div>
+                    </div>
+                </div>
+
+                <!-- Services Category -->
+                <div class="faq-category">
+                    <h3>🛎️ Services & Amenities</h3>
+
+                    <div class="faq-item" onclick="toggleFAQ(this)">
+                        <span class="toggle-icon">▼</span>
+                        <div class="faq-item-question">What amenities are available?</div>
+                        <div class="faq-item-answer">We offer a heated swimming pool, 24/7 fitness center, spa, tennis courts, fine dining restaurant, and room service. Visit our Amenities page for complete details.</div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFAQ(this)">
+                        <span class="toggle-icon">▼</span>
+                        <div class="faq-item-question">Is WiFi included?</div>
+                        <div class="faq-item-answer">Yes! Complimentary high-speed WiFi is available throughout the hotel. Network: "RoyalCrown_Guest". Password in your welcome packet. Ask front desk if you need assistance.</div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFAQ(this)">
+                        <span class="toggle-icon">▼</span>
+                        <div class="faq-item-question">What dining options are available?</div>
+                        <div class="faq-item-answer">We offer fine dining at our signature restaurant, room service (6 AM - 11 PM), and a complimentary breakfast buffet included with your stay.</div>
+                    </div>
+                </div>
+
+                <!-- Practical Category -->
+                <div class="faq-category">
+                    <h3>🅿️ Parking & Transportation</h3>
+
+                    <div class="faq-item" onclick="toggleFAQ(this)">
+                        <span class="toggle-icon">▼</span>
+                        <div class="faq-item-question">Is parking available?</div>
+                        <div class="faq-item-answer">Complimentary parking is available for all guests. We offer both valet and self-parking options in our secure facilities. Contact the front desk for assistance.</div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFAQ(this)">
+                        <span class="toggle-icon">▼</span>
+                        <div class="faq-item-question">Do you offer airport transfers?</div>
+                        <div class="faq-item-answer">Yes, we offer airport shuttle service and can arrange car rentals. Contact our concierge or front desk for bookings and pricing.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Chat Preview -->
+            <div class="helpdesk-right">
+                <div class="chat-preview">
+                    <h3>💬 Chat with us</h3>
+                    <p style="margin-bottom: 15px; color: var(--text-light); font-size: 0.95em;">
+                        Our AI concierge is ready to assist you with any questions about your stay.
+                    </p>
+
+                    <!-- Chat Preview Messages -->
+                    <div class="chat-preview-messages" id="chatPreviewMessages">
+                        <div class="chat-preview-message chat-preview-bot">
+                            👋 Hello! How can I help?
+                        </div>
+                    </div>
+
+                    <!-- Support Buttons -->
+                    <div class="support-buttons">
+                        <button class="support-button primary" onclick="openMainChat()">
+                            💬 Open Full Chat
+                        </button>
+                        <button class="support-button secondary" onclick="scrollToFAQ()">
+                            📚 Browse FAQ
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <h4>📞 Direct Support</h4>
+                    <a href="tel:+15551234567" class="contact-link">
+                        📱 (555) 123-4567
+                    </a>
+                    <a href="mailto:info@royalcrown.com" class="contact-link">
+                        ✉️ info@royalcrown.com
+                    </a>
+                    <a href="contact.html" class="contact-link">
+                        📧 Contact Form
+                    </a>
+                    <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border-color); color: var(--text-light); font-size: 0.85em;">
+                        Available 24/7 • Response within 1 hour
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Widget -->
+    <script src="chatbot.js"></script>
+    <script src="main.js"></script>
+
+    <script>
+        // Toggle FAQ items
+        function toggleFAQ(element) {
+            // Close other items in the same category
+            const category = element.parentElement;
+            const items = category.querySelectorAll('.faq-item');
+            items.forEach(item => {
+                if (item !== element) {
+                    item.classList.remove('active');
+                }
+            });
+
+            // Toggle current item
+            element.classList.toggle('active');
+        }
+
+        // Open main chat
+        function openMainChat() {
+            if (window.hotelChatbot) {
+                window.hotelChatbot.toggleChatbot();
+            }
+        }
+
+        // Scroll to FAQ section
+        function scrollToFAQ() {
+            document.querySelector('.helpdesk-left').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Auto-expand first FAQ item
+        document.addEventListener('DOMContentLoaded', () => {
+            const firstFAQ = document.querySelector('.faq-item');
+            if (firstFAQ) {
+                firstFAQ.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

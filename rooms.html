@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore our luxury rooms and suites at The Royal Crown Hotel. From deluxe rooms to presidential suites, find your perfect accommodation.">
+    <meta name="keywords" content="hotel rooms, luxury suites, deluxe accommodation, premium rooms">
+    <title>Rooms & Suites - The Royal Crown Hotel</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar solid" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-icon">👑</span>
+                    <span class="logo-text">Royal Crown</span>
+                </a>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="rooms.html" class="nav-link active">Rooms & Suites</a></li>
+                <li><a href="amenities.html" class="nav-link">Amenities</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="helpdesk.html" class="nav-link">Helpdesk</a></li>
+                <li><a href="booking.html" class="btn btn-primary nav-cta">Book Now</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle mobile menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="page-header-overlay"></div>
+        <div class="container">
+            <h1 class="page-title">Rooms & Suites</h1>
+            <p class="page-subtitle">Discover your perfect sanctuary</p>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters-bar">
+                <div class="filter-group">
+                    <label for="priceFilter">Price Range</label>
+                    <select id="priceFilter" class="filter-select">
+                        <option value="all">All Prices</option>
+                        <option value="0-300">Under $300</option>
+                        <option value="300-500">$300 - $500</option>
+                        <option value="500-1000">$500 - $1000</option>
+                        <option value="1000+">$1000+</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="guestsFilter">Guests</label>
+                    <select id="guestsFilter" class="filter-select">
+                        <option value="all">All</option>
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4+">4+ Guests</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="roomTypeFilter">Room Type</label>
+                    <select id="roomTypeFilter" class="filter-select">
+                        <option value="all">All Types</option>
+                        <option value="standard">Standard</option>
+                        <option value="deluxe">Deluxe</option>
+                        <option value="suite">Suite</option>
+                        <option value="presidential">Presidential</option>
+                    </select>
+                </div>
+                <button class="btn btn-secondary" id="resetFilters">Reset Filters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Listing Section -->
+    <section class="rooms-listing">
+        <div class="container">
+            <div class="rooms-list" id="roomsList">
+                <!-- Standard Room -->
+                <div class="room-item" data-price="199" data-guests="2" data-type="standard" id="standard">
+                    <div class="room-item-image standard-room"></div>
+                    <div class="room-item-content">
+                        <div class="room-item-header">
+                            <h3 class="room-item-title">Standard Room</h3>
+                            <div class="room-item-price">
+                                <span class="price">$199</span>
+                                <span class="period">/night</span>
+                            </div>
+                        </div>
+                        <p class="room-item-description">
+                            Comfortable and elegantly appointed room featuring modern amenities, 
+                            plush bedding, and a private bathroom with premium toiletries.
+                        </p>
+                        <ul class="room-item-features">
+                            <li><span class="feature-icon">🛏️</span> Queen Bed</li>
+                            <li><span class="feature-icon">👥</span> 2 Guests</li>
+                            <li><span class="feature-icon">📏</span> 30 m²</li>
+                            <li><span class="feature-icon">🪟</span> City View</li>
+                            <li><span class="feature-icon">📶</span> Free WiFi</li>
+                            <li><span class="feature-icon">❄️</span> Air Conditioning</li>
+                        </ul>
+                        <div class="room-item-actions">
+                            <button class="btn btn-outline view-details-btn" data-room="standard">View Details</button>
+                            <a href="booking.html?room=standard" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deluxe Suite -->
+                <div class="room-item featured" data-price="299" data-guests="2" data-type="deluxe" id="deluxe">
+                    <div class="room-badge">Popular</div>
+                    <div class="room-item-image deluxe-room"></div>
+                    <div class="room-item-content">
+                        <div class="room-item-header">
+                            <h3 class="room-item-title">Deluxe Suite</h3>
+                            <div class="room-item-price">
+                                <span class="price">$299</span>
+                                <span class="period">/night</span>
+                            </div>
+                        </div>
+                        <p class="room-item-description">
+                            Spacious suite with king bed, marble bathroom, separate seating area, 
+                            and stunning city views. Perfect blend of luxury and comfort.
+                        </p>
+                        <ul class="room-item-features">
+                            <li><span class="feature-icon">🛏️</span> King Bed</li>
+                            <li><span class="feature-icon">👥</span> 2 Guests</li>
+                            <li><span class="feature-icon">📏</span> 45 m²</li>
+                            <li><span class="feature-icon">🪟</span> Panoramic View</li>
+                            <li><span class="feature-icon">🛁</span> Luxury Bathroom</li>
+                            <li><span class="feature-icon">☕</span> Nespresso Machine</li>
+                        </ul>
+                        <div class="room-item-actions">
+                            <button class="btn btn-outline view-details-btn" data-room="deluxe">View Details</button>
+                            <a href="booking.html?room=deluxe" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Executive Suite -->
+                <div class="room-item" data-price="449" data-guests="3" data-type="suite" id="executive">
+                    <div class="room-item-image executive-suite"></div>
+                    <div class="room-item-content">
+                        <div class="room-item-header">
+                            <h3 class="room-item-title">Executive Suite</h3>
+                            <div class="room-item-price">
+                                <span class="price">$449</span>
+                                <span class="period">/night</span>
+                            </div>
+                        </div>
+                        <p class="room-item-description">
+                            Luxurious suite featuring separate living room, dining area, and master bedroom. 
+                            Ideal for extended stays and business travelers.
+                        </p>
+                        <ul class="room-item-features">
+                            <li><span class="feature-icon">🛏️</span> King Bed</li>
+                            <li><span class="feature-icon">👥</span> 3 Guests</li>
+                            <li><span class="feature-icon">📏</span> 65 m²</li>
+                            <li><span class="feature-icon">🪟</span> City & Ocean View</li>
+                            <li><span class="feature-icon">🛋️</span> Living Room</li>
+                            <li><span class="feature-icon">🍽️</span> Dining Area</li>
+                        </ul>
+                        <div class="room-item-actions">
+                            <button class="btn btn-outline view-details-btn" data-room="executive">View Details</button>
+                            <a href="booking.html?room=executive" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Family Suite -->
+                <div class="room-item" data-price="549" data-guests="4" data-type="suite" id="family">
+                    <div class="room-item-image family-suite"></div>
+                    <div class="room-item-content">
+                        <div class="room-item-header">
+                            <h3 class="room-item-title">Family Suite</h3>
+                            <div class="room-item-price">
+                                <span class="price">$549</span>
+                                <span class="period">/night</span>
+                            </div>
+                        </div>
+                        <p class="room-item-description">
+                            Spacious two-bedroom suite perfect for families. Features connecting rooms, 
+                            two bathrooms, and a comfortable living area.
+                        </p>
+                        <ul class="room-item-features">
+                            <li><span class="feature-icon">🛏️</span> King + Twin Beds</li>
+                            <li><span class="feature-icon">👥</span> 4-5 Guests</li>
+                            <li><span class="feature-icon">📏</span> 85 m²</li>
+                            <li><span class="feature-icon">🚪</span> 2 Bedrooms</li>
+                            <li><span class="feature-icon">🚿</span> 2 Bathrooms</li>
+                            <li><span class="feature-icon">👶</span> Kid-Friendly</li>
+                        </ul>
+                        <div class="room-item-actions">
+                            <button class="btn btn-outline view-details-btn" data-room="family">View Details</button>
+                            <a href="booking.html?room=family" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Penthouse Suite -->
+                <div class="room-item featured" data-price="749" data-guests="4" data-type="suite" id="penthouse">
+                    <div class="room-badge luxury">Luxury</div>
+                    <div class="room-item-image penthouse-suite"></div>
+                    <div class="room-item-content">
+                        <div class="room-item-header">
+                            <h3 class="room-item-title">Penthouse Suite</h3>
+                            <div class="room-item-price">
+                                <span class="price">$749</span>
+                                <span class="period">/night</span>
+                            </div>
+                        </div>
+                        <p class="room-item-description">
+                            Exclusive penthouse with private terrace, jacuzzi, full kitchen, and 
+                            360-degree panoramic views. The epitome of luxury living.
+                        </p>
+                        <ul class="room-item-features">
+                            <li><span class="feature-icon">🛏️</span> King Bed</li>
+                            <li><span class="feature-icon">👥</span> 4 Guests</li>
+                            <li><span class="feature-icon">📏</span> 95 m²</li>
+                            <li><span class="feature-icon">🏖️</span> Private Terrace</li>
+                            <li><span class="feature-icon">🛁</span> Jacuzzi</li>
+                            <li><span class="feature-icon">🍳</span> Full Kitchen</li>
+                        </ul>
+                        <div class="room-item-actions">
+                            <button class="btn btn-outline view-details-btn" data-room="penthouse">View Details</button>
+                            <a href="booking.html?room=penthouse" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Presidential Suite -->
+                <div class="room-item featured" data-price="899" data-guests="4" data-type="presidential" id="presidential">
+                    <div class="room-badge luxury">Ultimate Luxury</div>
+                    <div class="room-item-image presidential-suite"></div>
+                    <div class="room-item-content">
+                        <div class="room-item-header">
+                            <h3 class="room-item-title">Presidential Suite</h3>
+                            <div class="room-item-price">
+                                <span class="price">$899</span>
+                                <span class="period">/night</span>
+                            </div>
+                        </div>
+                        <p class="room-item-description">
+                            The ultimate luxury experience. Two-bedroom suite with private butler service, 
+                            grand piano, wine cellar, and unmatched opulence.
+                        </p>
+                        <ul class="room-item-features">
+                            <li><span class="feature-icon">🛏️</span> King + Twin Beds</li>
+                            <li><span class="feature-icon">👥</span> 4-6 Guests</li>
+                            <li><span class="feature-icon">📏</span> 120 m²</li>
+                            <li><span class="feature-icon">🎹</span> Grand Piano</li>
+                            <li><span class="feature-icon">🍷</span> Wine Cellar</li>
+                            <li><span class="feature-icon">👔</span> Butler Service</li>
+                        </ul>
+                        <div class="room-item-actions">
+                            <button class="btn btn-outline view-details-btn" data-room="presidential">View Details</button>
+                            <a href="booking.html?room=presidential" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Room Details Modal -->
+    <div class="modal" id="roomModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose" aria-label="Close modal">×</button>
+            <div class="modal-body">
+                <div class="modal-gallery" id="modalGallery">
+                    <div class="modal-gallery-main">
+                        <img src="" alt="Room image" id="modalMainImage">
+                        <button class="gallery-nav prev" id="modalPrevImage" aria-label="Previous image">‹</button>
+                        <button class="gallery-nav next" id="modalNextImage" aria-label="Next image">›</button>
+                    </div>
+                    <div class="modal-gallery-thumbs" id="modalThumbs"></div>
+                </div>
+                <div class="modal-details">
+                    <h2 class="modal-title" id="modalTitle">Room Title</h2>
+                    <div class="modal-price" id="modalPrice">$0/night</div>
+                    <p class="modal-description" id="modalDescription">Room description</p>
+                    <div class="modal-amenities">
+                        <h3>Amenities</h3>
+                        <ul id="modalAmenities"></ul>
+                    </div>
+                    <div class="modal-actions">
+                        <a href="booking.html" class="btn btn-primary btn-large" id="modalBookBtn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <span class="logo-icon">👑</span>
+                        <span class="logo-text">Royal Crown</span>
+                    </div>
+                    <p class="footer-description">
+                        Experience unparalleled luxury and sophistication at The Royal Crown Hotel.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="LinkedIn">💼</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="rooms.html">Rooms & Suites</a></li>
+                        <li><a href="amenities.html">Amenities</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="booking.html">Book Now</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 class="footer-title">Policies</h3>
+                    <ul class="footer-links">
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms & Conditions</a></li>
+                        <li><a href="#cancellation">Cancellation Policy</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 class="footer-title">Contact Info</h3>
+                    <ul class="footer-contact">
+                        <li>
+                            <span class="contact-icon">📞</span>
+                            <a href="tel:+1234567890">+1 (234) 567-890</a>
+                        </li>
+                        <li>
+                            <span class="contact-icon">✉️</span>
+                            <a href="mailto:info@royalcrown.com">info@royalcrown.com</a>
+                        </li>
+                        <li>
+                            <span class="contact-icon">📍</span>
+                            <span>123 Royal Avenue<br>Metropolitan City</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 The Royal Crown Hotel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script src="main.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>
+

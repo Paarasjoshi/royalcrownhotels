@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover world-class amenities at The Royal Crown Hotel including infinity pool, spa, fitness center, fine dining, and more.">
+    <meta name="keywords" content="hotel amenities, luxury facilities, spa, pool, fitness, dining">
+    <title>Amenities - The Royal Crown Hotel</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar solid" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-icon">👑</span>
+                    <span class="logo-text">Royal Crown</span>
+                </a>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="rooms.html" class="nav-link">Rooms & Suites</a></li>
+                <li><a href="amenities.html" class="nav-link active">Amenities</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="helpdesk.html" class="nav-link">Helpdesk</a></li>
+                <li><a href="booking.html" class="btn btn-primary nav-cta">Book Now</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle mobile menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="page-header-overlay"></div>
+        <div class="container">
+            <h1 class="page-title">World-Class Amenities</h1>
+            <p class="page-subtitle">Everything you need for an exceptional stay</p>
+        </div>
+    </section>
+
+    <!-- Amenities Introduction -->
+    <section class="amenities-intro">
+        <div class="container">
+            <div class="intro-content">
+                <p class="intro-text">
+                    At The Royal Crown Hotel, we believe that luxury is found in the details. 
+                    Our comprehensive range of world-class amenities has been carefully curated 
+                    to ensure every moment of your stay exceeds expectations.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Amenities -->
+    <section class="amenities-section">
+        <div class="container">
+            <!-- Infinity Pool -->
+            <div class="amenity-feature" data-aos="fade-up">
+                <div class="amenity-feature-image">
+                    <div class="image-placeholder hotel-pool"></div>
+                </div>
+                <div class="amenity-feature-content">
+                    <div class="amenity-feature-icon">🏊</div>
+                    <h2 class="amenity-feature-title">Rooftop Infinity Pool</h2>
+                    <p class="amenity-feature-description">
+                        Immerse yourself in luxury at our breathtaking rooftop infinity pool. 
+                        Perched on the 25th floor, the pool offers spectacular panoramic views 
+                        of the city skyline. Surrounded by comfortable loungers and private cabanas, 
+                        it's the perfect oasis for relaxation.
+                    </p>
+                    <ul class="amenity-features-list">
+                        <li>✓ Heated pool year-round</li>
+                        <li>✓ Poolside bar & restaurant</li>
+                        <li>✓ Private cabanas available</li>
+                        <li>✓ Open 6:00 AM - 10:00 PM</li>
+                        <li>✓ Children's pool area</li>
+                        <li>✓ Towel service included</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Fine Dining -->
+            <div class="amenity-feature reverse" data-aos="fade-up">
+                <div class="amenity-feature-image">
+                    <div class="image-placeholder hotel-dining"></div>
+                </div>
+                <div class="amenity-feature-content">
+                    <div class="amenity-feature-icon">🍽️</div>
+                    <h2 class="amenity-feature-title">Fine Dining Restaurant</h2>
+                    <p class="amenity-feature-description">
+                        Experience culinary excellence at our Michelin-starred restaurant. 
+                        Our award-winning chefs create innovative dishes using the finest 
+                        locally-sourced ingredients, paired with an extensive wine collection 
+                        from around the world.
+                    </p>
+                    <ul class="amenity-features-list">
+                        <li>✓ Michelin-starred cuisine</li>
+                        <li>✓ International & local specialties</li>
+                        <li>✓ Extensive wine cellar</li>
+                        <li>✓ Private dining rooms</li>
+                        <li>✓ 24-hour room service</li>
+                        <li>✓ Vegetarian & vegan options</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Luxury Spa -->
+            <div class="amenity-feature" data-aos="fade-up">
+                <div class="amenity-feature-image">
+                    <div class="image-placeholder hotel-spa"></div>
+                </div>
+                <div class="amenity-feature-content">
+                    <div class="amenity-feature-icon">💆</div>
+                    <h2 class="amenity-feature-title">Royal Crown Spa</h2>
+                    <p class="amenity-feature-description">
+                        Rejuvenate your body and mind at our luxurious full-service spa. 
+                        Our experienced therapists offer a comprehensive menu of treatments, 
+                        from traditional massages to cutting-edge wellness therapies, all 
+                        in a serene and tranquil environment.
+                    </p>
+                    <ul class="amenity-features-list">
+                        <li>✓ Full-service spa treatments</li>
+                        <li>✓ Massage therapy & aromatherapy</li>
+                        <li>✓ Facial & body treatments</li>
+                        <li>✓ Sauna & steam rooms</li>
+                        <li>✓ Couples treatment rooms</li>
+                        <li>✓ Open 8:00 AM - 10:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Fitness Center -->
+            <div class="amenity-feature reverse" data-aos="fade-up">
+                <div class="amenity-feature-image">
+                    <div class="image-placeholder fitness-center"></div>
+                </div>
+                <div class="amenity-feature-content">
+                    <div class="amenity-feature-icon">🏋️</div>
+                    <h2 class="amenity-feature-title">State-of-the-Art Fitness Center</h2>
+                    <p class="amenity-feature-description">
+                        Maintain your fitness routine in our fully-equipped gym featuring 
+                        the latest cardio and strength training equipment. Personal trainers 
+                        are available for customized workout sessions, and we offer daily 
+                        group fitness classes.
+                    </p>
+                    <ul class="amenity-features-list">
+                        <li>✓ Latest fitness equipment</li>
+                        <li>✓ Personal training available</li>
+                        <li>✓ Group fitness classes</li>
+                        <li>✓ Yoga & meditation studio</li>
+                        <li>✓ Open 24 hours</li>
+                        <li>✓ Complimentary towels & water</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Business Center -->
+            <div class="amenity-feature" data-aos="fade-up">
+                <div class="amenity-feature-image">
+                    <div class="image-placeholder business-center"></div>
+                </div>
+                <div class="amenity-feature-content">
+                    <div class="amenity-feature-icon">🎯</div>
+                    <h2 class="amenity-feature-title">Business & Conference Center</h2>
+                    <p class="amenity-feature-description">
+                        Our modern business center and conference facilities provide 
+                        everything you need for productive meetings and events. From 
+                        intimate boardrooms to grand ballrooms, we offer flexible spaces 
+                        equipped with cutting-edge technology.
+                    </p>
+                    <ul class="amenity-features-list">
+                        <li>✓ Multiple meeting rooms</li>
+                        <li>✓ Grand ballroom (500+ capacity)</li>
+                        <li>✓ High-speed internet</li>
+                        <li>✓ AV equipment & tech support</li>
+                        <li>✓ Catering services available</li>
+                        <li>✓ Business lounge access</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Concierge Services -->
+            <div class="amenity-feature reverse" data-aos="fade-up">
+                <div class="amenity-feature-image">
+                    <div class="image-placeholder concierge-service"></div>
+                </div>
+                <div class="amenity-feature-content">
+                    <div class="amenity-feature-icon">🎩</div>
+                    <h2 class="amenity-feature-title">24/7 Concierge Services</h2>
+                    <p class="amenity-feature-description">
+                        Our dedicated concierge team is available around the clock to 
+                        assist with any request, from restaurant reservations to private 
+                        tours and transportation arrangements. We're here to make your 
+                        stay seamless and memorable.
+                    </p>
+                    <ul class="amenity-features-list">
+                        <li>✓ 24/7 availability</li>
+                        <li>✓ Restaurant recommendations & bookings</li>
+                        <li>✓ Tour & activity arrangements</li>
+                        <li>✓ Transportation services</li>
+                        <li>✓ Theater & event tickets</li>
+                        <li>✓ Multilingual staff</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Amenities Grid -->
+    <section class="additional-amenities">
+        <div class="container">
+            <h2 class="section-title">Additional Services</h2>
+            <div class="additional-grid">
+                <div class="additional-card" data-aos="zoom-in">
+                    <div class="additional-icon">🅿️</div>
+                    <h3>Valet Parking</h3>
+                    <p>Secure underground parking with 24/7 valet service for your convenience</p>
+                </div>
+                <div class="additional-card" data-aos="zoom-in" data-aos-delay="50">
+                    <div class="additional-icon">✈️</div>
+                    <h3>Airport Shuttle</h3>
+                    <p>Complimentary luxury shuttle service to and from the international airport</p>
+                </div>
+                <div class="additional-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="additional-icon">🧺</div>
+                    <h3>Laundry Service</h3>
+                    <p>Same-day laundry and dry cleaning service available</p>
+                </div>
+                <div class="additional-card" data-aos="zoom-in" data-aos-delay="150">
+                    <div class="additional-icon">🛎️</div>
+                    <h3>Room Service</h3>
+                    <p>24-hour in-room dining with extensive menu options</p>
+                </div>
+                <div class="additional-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="additional-icon">📶</div>
+                    <h3>High-Speed WiFi</h3>
+                    <p>Complimentary high-speed internet throughout the property</p>
+                </div>
+                <div class="additional-card" data-aos="zoom-in" data-aos-delay="250">
+                    <div class="additional-icon">👶</div>
+                    <h3>Childcare Services</h3>
+                    <p>Professional babysitting services available upon request</p>
+                </div>
+                <div class="additional-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="additional-icon">🐕</div>
+                    <h3>Pet-Friendly</h3>
+                    <p>Welcome your furry friends with our pet accommodation services</p>
+                </div>
+                <div class="additional-card" data-aos="zoom-in" data-aos-delay="350">
+                    <div class="additional-icon">🔒</div>
+                    <h3>Security</h3>
+                    <p>24/7 security with CCTV monitoring and in-room safes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="amenities-cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Experience Luxury Like Never Before</h2>
+                <p class="cta-description">Book your stay today and enjoy all our world-class amenities</p>
+                <a href="booking.html" class="btn btn-primary btn-large">Book Your Stay</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <span class="logo-icon">👑</span>
+                        <span class="logo-text">Royal Crown</span>
+                    </div>
+                    <p class="footer-description">
+                        Experience unparalleled luxury and sophistication at The Royal Crown Hotel.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="LinkedIn">💼</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="rooms.html">Rooms & Suites</a></li>
+                        <li><a href="amenities.html">Amenities</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="booking.html">Book Now</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 class="footer-title">Policies</h3>
+                    <ul class="footer-links">
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms & Conditions</a></li>
+                        <li><a href="#cancellation">Cancellation Policy</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 class="footer-title">Contact Info</h3>
+                    <ul class="footer-contact">
+                        <li>
+                            <span class="contact-icon">📞</span>
+                            <a href="tel:+1234567890">+1 (234) 567-890</a>
+                        </li>
+                        <li>
+                            <span class="contact-icon">✉️</span>
+                            <a href="mailto:info@royalcrown.com">info@royalcrown.com</a>
+                        </li>
+                        <li>
+                            <span class="contact-icon">📍</span>
+                            <span>123 Royal Avenue<br>Metropolitan City</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 The Royal Crown Hotel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script src="main.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>
+

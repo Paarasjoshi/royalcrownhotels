@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book your luxury stay at The Royal Crown Hotel. Choose your dates, select your room, and experience world-class hospitality.">
+    <meta name="keywords" content="hotel booking, reservation, luxury hotel, book room">
+    <title>Book Your Stay - The Royal Crown Hotel</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar solid" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-icon">👑</span>
+                    <span class="logo-text">Royal Crown</span>
+                </a>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="rooms.html" class="nav-link">Rooms & Suites</a></li>
+                <li><a href="amenities.html" class="nav-link">Amenities</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="helpdesk.html" class="nav-link">Helpdesk</a></li>
+                <li><a href="booking.html" class="btn btn-primary nav-cta active">Book Now</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle mobile menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="page-header-overlay"></div>
+        <div class="container">
+            <h1 class="page-title">Book Your Stay</h1>
+            <p class="page-subtitle">Reserve your luxury experience</p>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section class="booking-page-section">
+        <div class="container">
+            <div class="booking-layout">
+                <!-- Main Booking Form -->
+                <div class="booking-main">
+                    <form class="booking-form-detailed" id="bookingForm" novalidate>
+                        <!-- Step 1: Date Selection -->
+                        <div class="booking-step active" id="step1">
+                            <h2 class="booking-step-title">
+                                <span class="step-number">1</span>
+                                Select Your Dates
+                            </h2>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="bookingCheckin">Check-In Date *</label>
+                                    <input type="date" id="bookingCheckin" name="checkin" required>
+                                    <span class="form-error" id="checkinError"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="bookingCheckout">Check-Out Date *</label>
+                                    <input type="date" id="bookingCheckout" name="checkout" required>
+                                    <span class="form-error" id="checkoutError"></span>
+                                </div>
+                            </div>
+                            <div class="nights-display" id="nightsDisplay">
+                                <span class="nights-icon">🌙</span>
+                                <span class="nights-text">Please select check-in and check-out dates</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Room Selection -->
+                        <div class="booking-step" id="step2">
+                            <h2 class="booking-step-title">
+                                <span class="step-number">2</span>
+                                Choose Your Room
+                            </h2>
+                            <div class="room-selection-grid">
+                                <label class="room-selection-card">
+                                    <input type="radio" name="roomType" value="standard" data-price="199" data-name="Standard Room">
+                                    <div class="room-selection-content">
+                                        <div class="room-selection-image standard-room"></div>
+                                        <div class="room-selection-info">
+                                            <h3>Standard Room</h3>
+                                            <p class="room-selection-features">Queen Bed • 2 Guests • 30 m²</p>
+                                            <p class="room-selection-price">$199 <span>/night</span></p>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="room-selection-card">
+                                    <input type="radio" name="roomType" value="deluxe" data-price="299" data-name="Deluxe Suite" checked>
+                                    <div class="room-selection-content">
+                                        <div class="room-selection-badge">Popular</div>
+                                        <div class="room-selection-image deluxe-room"></div>
+                                        <div class="room-selection-info">
+                                            <h3>Deluxe Suite</h3>
+                                            <p class="room-selection-features">King Bed • 2 Guests • 45 m²</p>
+                                            <p class="room-selection-price">$299 <span>/night</span></p>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="room-selection-card">
+                                    <input type="radio" name="roomType" value="executive" data-price="449" data-name="Executive Suite">
+                                    <div class="room-selection-content">
+                                        <div class="room-selection-image executive-suite"></div>
+                                        <div class="room-selection-info">
+                                            <h3>Executive Suite</h3>
+                                            <p class="room-selection-features">King Bed • 3 Guests • 65 m²</p>
+                                            <p class="room-selection-price">$449 <span>/night</span></p>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="room-selection-card">
+                                    <input type="radio" name="roomType" value="family" data-price="549" data-name="Family Suite">
+                                    <div class="room-selection-content">
+                                        <div class="room-selection-image family-suite"></div>
+                                        <div class="room-selection-info">
+                                            <h3>Family Suite</h3>
+                                            <p class="room-selection-features">King + Twin • 4 Guests • 85 m²</p>
+                                            <p class="room-selection-price">$549 <span>/night</span></p>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="room-selection-card">
+                                    <input type="radio" name="roomType" value="penthouse" data-price="749" data-name="Penthouse Suite">
+                                    <div class="room-selection-content">
+                                        <div class="room-selection-badge luxury">Luxury</div>
+                                        <div class="room-selection-image penthouse-suite"></div>
+                                        <div class="room-selection-info">
+                                            <h3>Penthouse Suite</h3>
+                                            <p class="room-selection-features">King Bed • 4 Guests • 95 m²</p>
+                                            <p class="room-selection-price">$749 <span>/night</span></p>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="room-selection-card">
+                                    <input type="radio" name="roomType" value="presidential" data-price="899" data-name="Presidential Suite">
+                                    <div class="room-selection-content">
+                                        <div class="room-selection-badge luxury">Ultimate</div>
+                                        <div class="room-selection-image presidential-suite"></div>
+                                        <div class="room-selection-info">
+                                            <h3>Presidential Suite</h3>
+                                            <p class="room-selection-features">King + Twin • 6 Guests • 120 m²</p>
+                                            <p class="room-selection-price">$899 <span>/night</span></p>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            <span class="form-error" id="roomError"></span>
+                        </div>
+
+                        <!-- Step 3: Guest Information -->
+                        <div class="booking-step" id="step3">
+                            <h2 class="booking-step-title">
+                                <span class="step-number">3</span>
+                                Guest Information
+                            </h2>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name *</label>
+                                    <input type="text" id="firstName" name="firstName" required>
+                                    <span class="form-error" id="firstNameError"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name *</label>
+                                    <input type="text" id="lastName" name="lastName" required>
+                                    <span class="form-error" id="lastNameError"></span>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">Email Address *</label>
+                                    <input type="email" id="email" name="email" required>
+                                    <span class="form-error" id="emailError"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number *</label>
+                                    <input type="tel" id="phone" name="phone" required>
+                                    <span class="form-error" id="phoneError"></span>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="adults">Number of Adults *</label>
+                                    <select id="adults" name="adults" required>
+                                        <option value="1">1 Adult</option>
+                                        <option value="2" selected>2 Adults</option>
+                                        <option value="3">3 Adults</option>
+                                        <option value="4">4 Adults</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="children">Number of Children</label>
+                                    <select id="children" name="children">
+                                        <option value="0" selected>No Children</option>
+                                        <option value="1">1 Child</option>
+                                        <option value="2">2 Children</option>
+                                        <option value="3">3 Children</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="specialRequests">Special Requests (Optional)</label>
+                                <textarea id="specialRequests" name="specialRequests" rows="4" placeholder="Any special requirements or preferences?"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Extras -->
+                        <div class="booking-step" id="step4">
+                            <h2 class="booking-step-title">
+                                <span class="step-number">4</span>
+                                Add Extras (Optional)
+                            </h2>
+                            <div class="extras-grid">
+                                <label class="extra-card">
+                                    <input type="checkbox" name="extras" value="breakfast" data-price="25">
+                                    <div class="extra-content">
+                                        <div class="extra-icon">🍳</div>
+                                        <div class="extra-info">
+                                            <h3>Breakfast Package</h3>
+                                            <p>Daily gourmet breakfast buffet</p>
+                                            <p class="extra-price">+$25 <span>/person/night</span></p>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="extra-card">
+                                    <input type="checkbox" name="extras" value="parking" data-price="20">
+                                    <div class="extra-content">
+                                        <div class="extra-icon">🅿️</div>
+                                        <div class="extra-info">
+                                            <h3>Valet Parking</h3>
+                                            <p>Secure parking with valet service</p>
+                                            <p class="extra-price">+$20 <span>/night</span></p>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="extra-card">
+                                    <input type="checkbox" name="extras" value="spa" data-price="150">
+                                    <div class="extra-content">
+                                        <div class="extra-icon">💆</div>
+                                        <div class="extra-info">
+                                            <h3>Spa Package</h3>
+                                            <p>2-hour spa treatment per guest</p>
+                                            <p class="extra-price">+$150 <span>/person</span></p>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="extra-card">
+                                    <input type="checkbox" name="extras" value="airport" data-price="50">
+                                    <div class="extra-content">
+                                        <div class="extra-icon">✈️</div>
+                                        <div class="extra-info">
+                                            <h3>Airport Transfer</h3>
+                                            <p>Round-trip luxury car service</p>
+                                            <p class="extra-price">+$50 <span>/trip</span></p>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-submit-message" id="bookingFormMessage" role="alert" aria-live="polite"></div>
+                        <button type="submit" class="btn btn-primary btn-large btn-full">Complete Booking</button>
+                    </form>
+                </div>
+
+                <!-- Booking Summary Sidebar -->
+                <aside class="booking-sidebar">
+                    <div class="booking-summary" id="bookingSummary">
+                        <h3 class="summary-title">Booking Summary</h3>
+                        
+                        <div class="summary-section">
+                            <h4>Room</h4>
+                            <p class="summary-room" id="summaryRoom">Deluxe Suite</p>
+                        </div>
+
+                        <div class="summary-section">
+                            <h4>Dates</h4>
+                            <div class="summary-dates">
+                                <div class="summary-date">
+                                    <span class="date-label">Check-in:</span>
+                                    <span class="date-value" id="summaryCheckin">-</span>
+                                </div>
+                                <div class="summary-date">
+                                    <span class="date-label">Check-out:</span>
+                                    <span class="date-value" id="summaryCheckout">-</span>
+                                </div>
+                                <div class="summary-nights" id="summaryNights">0 nights</div>
+                            </div>
+                        </div>
+
+                        <div class="summary-section">
+                            <h4>Price Breakdown</h4>
+                            <div class="summary-breakdown">
+                                <div class="summary-line">
+                                    <span>Room Rate</span>
+                                    <span id="summaryRoomRate">$0</span>
+                                </div>
+                                <div class="summary-line" id="summaryExtrasLine" style="display: none;">
+                                    <span>Extras</span>
+                                    <span id="summaryExtras">$0</span>
+                                </div>
+                                <div class="summary-line">
+                                    <span>Service Fee (10%)</span>
+                                    <span id="summaryServiceFee">$0</span>
+                                </div>
+                                <div class="summary-line">
+                                    <span>Tax (8%)</span>
+                                    <span id="summaryTax">$0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="summary-total">
+                            <span>Total Amount</span>
+                            <span class="total-amount" id="summaryTotal">$0</span>
+                        </div>
+
+                        <div class="summary-note">
+                            <p>💳 Payment will be processed at the hotel</p>
+                            <p>✓ Free cancellation up to 24 hours before check-in</p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirmationModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content confirmation-modal">
+            <div class="confirmation-icon">✓</div>
+            <h2 class="confirmation-title">Booking Confirmed!</h2>
+            <p class="confirmation-message">
+                Thank you for choosing The Royal Crown Hotel. Your reservation has been confirmed.
+            </p>
+            <div class="confirmation-details" id="confirmationDetails">
+                <div class="confirmation-detail">
+                    <span class="detail-label">Booking Reference:</span>
+                    <span class="detail-value" id="confirmationRef">-</span>
+                </div>
+                <div class="confirmation-detail">
+                    <span class="detail-label">Guest Name:</span>
+                    <span class="detail-value" id="confirmationName">-</span>
+                </div>
+                <div class="confirmation-detail">
+                    <span class="detail-label">Room Type:</span>
+                    <span class="detail-value" id="confirmationRoom">-</span>
+                </div>
+                <div class="confirmation-detail">
+                    <span class="detail-label">Check-in:</span>
+                    <span class="detail-value" id="confirmationCheckin">-</span>
+                </div>
+                <div class="confirmation-detail">
+                    <span class="detail-label">Check-out:</span>
+                    <span class="detail-value" id="confirmationCheckout">-</span>
+                </div>
+                <div class="confirmation-detail">
+                    <span class="detail-label">Total Amount:</span>
+                    <span class="detail-value" id="confirmationTotal">$0</span>
+                </div>
+            </div>
+            <p class="confirmation-note">
+                A confirmation email has been sent to your email address.
+            </p>
+            <button class="btn btn-primary btn-large" onclick="window.location.href='index.html'">Return to Home</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <span class="logo-icon">👑</span>
+                        <span class="logo-text">Royal Crown</span>
+                    </div>
+                    <p class="footer-description">
+                        Experience unparalleled luxury and sophistication at The Royal Crown Hotel.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="LinkedIn">💼</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="rooms.html">Rooms & Suites</a></li>
+                        <li><a href="amenities.html">Amenities</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="booking.html">Book Now</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 class="footer-title">Policies</h3>
+                    <ul class="footer-links">
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms & Conditions</a></li>
+                        <li><a href="#cancellation">Cancellation Policy</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 class="footer-title">Contact Info</h3>
+                    <ul class="footer-contact">
+                        <li>
+                            <span class="contact-icon">📞</span>
+                            <a href="tel:+1234567890">+1 (234) 567-890</a>
+                        </li>
+                        <li>
+                            <span class="contact-icon">✉️</span>
+                            <a href="mailto:info@royalcrown.com">info@royalcrown.com</a>
+                        </li>
+                        <li>
+                            <span class="contact-icon">📍</span>
+                            <span>123 Royal Avenue<br>Metropolitan City</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 The Royal Crown Hotel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script src="main.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>

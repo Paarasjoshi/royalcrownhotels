@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse through our stunning gallery showcasing The Royal Crown Hotel's luxurious rooms, amenities, and facilities.">
+    <meta name="keywords" content="hotel gallery, hotel photos, luxury hotel images">
+    <title>Gallery - The Royal Crown Hotel</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar solid" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-icon">👑</span>
+                    <span class="logo-text">Royal Crown</span>
+                </a>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="rooms.html" class="nav-link">Rooms & Suites</a></li>
+                <li><a href="amenities.html" class="nav-link">Amenities</a></li>
+                <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="helpdesk.html" class="nav-link">Helpdesk</a></li>
+                <li><a href="booking.html" class="btn btn-primary nav-cta">Book Now</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle mobile menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="page-header-overlay"></div>
+        <div class="container">
+            <h1 class="page-title">Gallery</h1>
+            <p class="page-subtitle">A visual journey through luxury</p>
+        </div>
+    </section>
+
+    <!-- Gallery Filter -->
+    <section class="gallery-filter-section">
+        <div class="container">
+            <div class="gallery-filters">
+                <button class="gallery-filter-btn active" data-filter="all">All</button>
+                <button class="gallery-filter-btn" data-filter="exterior">Exterior</button>
+                <button class="gallery-filter-btn" data-filter="rooms">Rooms</button>
+                <button class="gallery-filter-btn" data-filter="dining">Dining</button>
+                <button class="gallery-filter-btn" data-filter="amenities">Amenities</button>
+                <button class="gallery-filter-btn" data-filter="events">Events</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Grid -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="gallery-masonry" id="galleryGrid">
+                <!-- Exterior Images -->
+                <div class="gallery-masonry-item" data-category="exterior" data-aos="fade-up">
+                    <div class="gallery-masonry-image hotel-exterior"></div>
+                    <div class="gallery-masonry-overlay">
+                        <h3>Hotel Exterior</h3>
+                        <p>Architectural Excellence</p>
+                        <button class="gallery-view-btn" data-index="0" aria-label="View image">🔍</button>
+                    </div>
+                </div>
+
+                <div class="gallery-masonry-item" data-category="exterior" data-aos="fade-up" data-aos-delay="50">
+                    <div class="gallery-masonry-image hotel-entrance"></div>
+                    <div class="gallery-masonry-overlay">
+                        <h3>Grand Entrance</h3>
+                        <p>Welcome to Luxury</p>
+                        <button class="gallery-view-btn" data-index="1" aria-label="View image">🔍</button>
+                    </div>
+                </div>
+
+                <div class="gallery-masonry-item" data-category="exterior" data-aos="fade-up" data-aos-delay="100">
+                    <div class="gallery-masonry-image hotel-night"></div>
+                    <div class="gallery-masonry-overlay">
+                        <h3>Night View</h3>
+                        <p>Illuminated Elegance</p>
+                        <button class="gallery-view-btn" data-index="2" aria-label="View image">🔍</button>
+                    </div>
+                </div>
+
+                <!-- Room Images -->
+                <div class="gallery-masonry-item" data-category="rooms" data-aos="fade-up">
+                    <div class="gallery-masonry-image deluxe-room"></div>
+                    <div class="gallery-masonry-overlay">
+                        <h3>Deluxe Suite</h3>
+                        <p>Sophisticated Comfort</p>
+                        <button class="gallery-view-btn" data-index="3" aria-label="View image">🔍</button>
+                    </div>
+                </div>
+
+                <div class="gallery-masonry-item" data-category="rooms" data-aos="fade-up" data-aos-delay="50">
+                    <div class="gallery-masonry-image executive-suite"></div>
+                    <div class="gallery-masonry-overlay">
+                        <h3>Executive Suite</h3>
+                        <p>Premium Living Space</p>
+                        <button class="gallery-view-btn" data-index="4" aria-label="View image">🔍</button>
+                    </div>
+                </div>
+
+                <div class="gallery-masonry-item" data-category="rooms" data-aos="fade-up" data-aos-delay="100">
+                    <div class="gallery-masonry-image presidential-suite"></div>
+                    <div class="gallery-masonry-overlay">
+                        <h3>Presidential Suite</h3>
+                        <p>Ultimate Luxury</p>
+                        <button class="gallery-view-btn" data-index="5" aria-label="View image">🔍</button>
+                    </div>
+                </div>
+
+                <div class="gallery-masonry-item" data-category="rooms" data-aos="fade-up" data-aos-delay="150">
+                    <div class="gallery-masonry-image room-bathroom"></div>
+                    <div class="gallery-masonry-overlay">
+                        <h3>Luxury Bathroom</h3>
+                        <p>Marble & Elegance</p>
+                        <button class="gallery-view-btn" data-index="6" aria-label="View image">🔍</button>
+                    </div>
+                </div>
+
+                <!-- Dining Images -->
+                <div class="gallery-masonry-item" data-category="dining" data-aos="fade-up">
+                    <div class="gallery-masonry-image hotel-dining"></div>
+                    <div class="gallery-masonry-overlay">
+                        <h3>Main Restaurant</h3>
+                        <p>Fine Dining Experience</p>
+                        <button class="gallery-view-btn" data-index="7" aria-label="View image">🔍</button>
+                    </div>
+                </div>
+
+                <div class="gallery-masonry-item" data-category="dining" data-aos="fade-up" data-aos-delay="50">
+                    <div class="gallery-masonry-image restaurant-interior"></div>
+                    <div class="gallery-masonry-overlay">
+                        <h3>Restaurant Interior</h3>
+                        <p>Elegant Ambiance</p>
+                        <button class="gallery-view-btn" data-index="8" aria-label="View image">🔍</button>
+                    </div>
+                </div>
+
+                <div class="gallery-masonry-item" data-category="dining" data-aos="fade-up" data-aos-delay="100">
+                    <div class="gallery-masonry-image dining-table"></div>
+                    <div class="gallery-masonry-overlay">
+                        <h3>Private Dining</h3>
+                        <p>Intimate Setting</p>
+                        <button class="gallery-view-btn" data-index="9" aria-label="View image">🔍</button>
+                    </div>
+                </div>
+
+                <!-- Amenities Images -->
+                <div class="gallery-masonry-item" data-category="amenities" data-aos="fade-up">
+                    <div class="gallery-masonry-image hotel-pool"></div>
+                    <div class="gallery-masonry-overlay">
+                        <h3>Infinity Pool</h3>
+                        <p>Rooftop Paradise</p>
+                        <button class="gallery-view-btn" data-index="10" aria-label="View image">🔍</button>
+                    </div>
+                </div>
+
+                <div class="gallery-masonry-item" data-category="amenities" data-aos="fade-up" data-aos-delay="50">
+                    <div class="gallery-masonry-image hotel-spa"></div>
+                    <div class="gallery-masonry-overlay">
+                        <h3>Luxury Spa</h3>
+                        <p>Relaxation & Wellness</p>
+                        <button class="gallery-view-btn" data-index="11" aria-label="View image">🔍</button>
+                    </div>
+                </div>
+
+                <div class="gallery-masonry-item" data-category="amenities" data-aos="fade-up" data-aos-delay="100">
+                    <div class="gallery-masonry-image fitness-center"></div>
+                    <div class="gallery-masonry-overlay">
+                        <h3>Fitness Center</h3>
+                        <p>State-of-the-Art Equipment</p>
+                        <button class="gallery-view-btn" data-index="12" aria-label="View image">🔍</button>
+                    </div>
+                </div>
+
+                <div class="gallery-masonry-item" data-category="amenities" data-aos="fade-up" data-aos-delay="150">
+                    <div class="gallery-masonry-image pool-lounge"></div>
+                    <div class="gallery-masonry-overlay">
+                        <h3>Pool Lounge</h3>
+                        <p>Luxury Relaxation</p>
+                        <button class="gallery-view-btn" data-index="13" aria-label="View image">🔍</button>
+                    </div>
+                </div>
+
+                <!-- Events Images -->
+                <div class="gallery-masonry-item" data-category="events" data-aos="fade-up">
+                    <div class="gallery-masonry-image ballroom"></div>
+                    <div class="gallery-masonry-overlay">
+                        <h3>Grand Ballroom</h3>
+                        <p>Events & Celebrations</p>
+                        <button class="gallery-view-btn" data-index="14" aria-label="View image">🔍</button>
+                    </div>
+                </div>
+
+                <div class="gallery-masonry-item" data-category="events" data-aos="fade-up" data-aos-delay="50">
+                    <div class="gallery-masonry-image conference-room"></div>
+                    <div class="gallery-masonry-overlay">
+                        <h3>Conference Room</h3>
+                        <p>Business Facilities</p>
+                        <button class="gallery-view-btn" data-index="15" aria-label="View image">🔍</button>
+                    </div>
+                </div>
+
+                <!-- Lobby & Common Areas -->
+                <div class="gallery-masonry-item" data-category="exterior" data-aos="fade-up">
+                    <div class="gallery-masonry-image hotel-lobby"></div>
+                    <div class="gallery-masonry-overlay">
+                        <h3>Grand Lobby</h3>
+                        <p>First Impressions</p>
+                        <button class="gallery-view-btn" data-index="16" aria-label="View image">🔍</button>
+                    </div>
+                </div>
+
+                <div class="gallery-masonry-item" data-category="amenities" data-aos="fade-up" data-aos-delay="50">
+                    <div class="gallery-masonry-image lounge-area"></div>
+                    <div class="gallery-masonry-overlay">
+                        <h3>Lounge Area</h3>
+                        <p>Sophisticated Comfort</p>
+                        <button class="gallery-view-btn" data-index="17" aria-label="View image">🔍</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">×</button>
+        <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous image">‹</button>
+        <button class="lightbox-nav next" id="lightboxNext" aria-label="Next image">›</button>
+        <div class="lightbox-content">
+            <img src="" alt="Gallery image" id="lightboxImage">
+            <div class="lightbox-caption">
+                <h3 id="lightboxTitle">Image Title</h3>
+                <p id="lightboxDescription">Image Description</p>
+                <span class="lightbox-counter" id="lightboxCounter">1 / 18</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <section class="gallery-cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Experience This Yourself?</h2>
+                <p class="cta-description">Book your luxurious stay today and create your own memories</p>
+                <a href="booking.html" class="btn btn-primary btn-large">Book Your Stay</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <span class="logo-icon">👑</span>
+                        <span class="logo-text">Royal Crown</span>
+                    </div>
+                    <p class="footer-description">
+                        Experience unparalleled luxury and sophistication at The Royal Crown Hotel.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="LinkedIn">💼</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="rooms.html">Rooms & Suites</a></li>
+                        <li><a href="amenities.html">Amenities</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="booking.html">Book Now</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 class="footer-title">Policies</h3>
+                    <ul class="footer-links">
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms & Conditions</a></li>
+                        <li><a href="#cancellation">Cancellation Policy</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 class="footer-title">Contact Info</h3>
+                    <ul class="footer-contact">
+                        <li>
+                            <span class="contact-icon">📞</span>
+                            <a href="tel:+1234567890">+1 (234) 567-890</a>
+                        </li>
+                        <li>
+                            <span class="contact-icon">✉️</span>
+                            <a href="mailto:info@royalcrown.com">info@royalcrown.com</a>
+                        </li>
+                        <li>
+                            <span class="contact-icon">📍</span>
+                            <span>123 Royal Avenue<br>Metropolitan City</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 The Royal Crown Hotel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script src="main.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>
+
