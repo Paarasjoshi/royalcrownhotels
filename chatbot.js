@@ -697,6 +697,7 @@ class HotelChatbot {
 
     // Attach event listeners
     attachEventListeners() {
+        const widget = document.getElementById('chatbot-widget');
         const toggle = document.getElementById('chatbotToggle');
         const close = document.querySelector('.chatbot-close');
         const input = document.getElementById('chatbotInput');
@@ -708,6 +709,20 @@ class HotelChatbot {
         input?.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') this.handleSendMessage();
         });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                this.hideChatbot();
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            const isOpen = widget?.classList.contains('active');
+            if (!isOpen) return;
+            if (widget && !widget.contains(e.target)) {
+                this.hideChatbot();
+            }
+        });
     }
 
     // Toggle chatbot visibility
@@ -715,6 +730,8 @@ class HotelChatbot {
         const widget = document.getElementById('chatbot-widget');
         if (widget) {
             widget.classList.toggle('active');
+            const toggle = document.getElementById('chatbotToggle');
+            toggle?.setAttribute('aria-expanded', widget.classList.contains('active') ? 'true' : 'false');
         }
     }
 
@@ -723,6 +740,8 @@ class HotelChatbot {
         const widget = document.getElementById('chatbot-widget');
         if (widget) {
             widget.classList.remove('active');
+            const toggle = document.getElementById('chatbotToggle');
+            toggle?.setAttribute('aria-expanded', 'false');
         }
     }
 

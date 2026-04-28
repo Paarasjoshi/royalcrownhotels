@@ -59,12 +59,12 @@
 /* Chat Container */
 .chatbot-container {
     display: none;
-    position: absolute;
-    bottom: 80px;
-    right: 0;
+    position: fixed;
+    bottom: 96px;
+    right: 20px;
     width: 380px;
     max-width: 90vw;
-    height: 600px;
+    height: min(600px, calc(100vh - 120px));
     background: white;
     border-radius: 12px;
     box-shadow: 0 5px 40px rgba(0, 0, 0, 0.16);
@@ -75,10 +75,6 @@
 
 #chatbot-widget.active .chatbot-container {
     display: flex;
-}
-
-#chatbot-widget.active .chatbot-toggle {
-    display: none;
 }
 
 @keyframes slideUp {
@@ -127,22 +123,24 @@
 }
 
 .chatbot-close {
-    background: none;
-    border: none;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
     color: white;
-    font-size: 24px;
+    font-size: 20px;
     cursor: pointer;
     padding: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 30px;
-    height: 30px;
-    transition: transform 0.2s;
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    transition: transform 0.2s, background-color 0.2s;
 }
 
 .chatbot-close:hover {
     transform: scale(1.2);
+    background: rgba(255, 255, 255, 0.22);
 }
 
 /* Messages Container */
@@ -340,11 +338,11 @@
     }
 
     .chatbot-container {
-        width: 100%;
-        height: 70vh;
+        width: min(420px, calc(100vw - 20px));
+        height: min(70vh, calc(100vh - 90px));
         max-height: 500px;
         bottom: 70px;
-        right: 0;
+        right: 10px;
         border-radius: 12px 12px 0 0;
     }
 
@@ -362,7 +360,8 @@
 @media (max-width: 480px) {
     .chatbot-container {
         width: 100vw;
-        height: 100vh;
+        max-width: 100vw;
+        height: min(100vh, calc(100vh - env(safe-area-inset-top, 0px)));
         bottom: 0;
         right: 0;
         border-radius: 0;
